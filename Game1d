@@ -1,0 +1,60 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class WordGuessGame {
+
+    public static void main(String[] args) {
+
+        String[] words = {"java", "computer", "programming", "university", "developer"};
+        Random random = new Random();
+        Scanner scanner = new Scanner(System.in);
+
+        String word = words[random.nextInt(words.length)];
+        char[] guessedWord = new char[word.length()];
+
+        for (int i = 0; i < guessedWord.length; i++) {
+            guessedWord[i] = '_';
+        }
+
+        int attempts = 6;
+        boolean won = false;
+
+        System.out.println("🎮 بازی حدس کلمه شروع شد!");
+        
+        while (attempts > 0) {
+            System.out.println("\nکلمه: " + String.valueOf(guessedWord));
+            System.out.println("تعداد تلاش باقی‌مانده: " + attempts);
+            System.out.print("یک حرف وارد کن: ");
+            
+            char guess = scanner.next().charAt(0);
+            boolean correctGuess = false;
+
+            for (int i = 0; i < word.length(); i++) {
+                if (word.charAt(i) == guess && guessedWord[i] == '_') {
+                    guessedWord[i] = guess;
+                    correctGuess = true;
+                }
+            }
+
+            if (!correctGuess) {
+                attempts--;
+                System.out.println("❌ حرف اشتباه!");
+            } else {
+                System.out.println("✅ آفرین! درست بود");
+            }
+
+            if (String.valueOf(guessedWord).equals(word)) {
+                won = true;
+                break;
+            }
+        }
+
+        if (won) {
+            System.out.println("\n🎉 تبریک! کلمه رو حدس زدی: " + word);
+        } else {
+            System.out.println("\n💀 باختی! کلمه درست بود: " + word);
+        }
+
+        scanner.close();
+    }
+}
